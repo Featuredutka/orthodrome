@@ -29,13 +29,16 @@ and unpacks the pre-split `.pbf` archives.
 
 ```sh
 npm install orthodrome
-# peer deps used by the default adapters:
-npm install @maplibre/maplibre-react-native react-native-blob-util \
-  react-native-fs react-native-mmkv react-native-zip-archive
+cd ios && pod install && cd ..
 ```
 
-Each peer dependency is **optional** — install only the ones whose default
-adapter you use, or inject your own adapter instead.
+That's the whole install — the native dependencies (MapLibre, RNFS, blob-util,
+zip-archive, MMKV + Nitro) come along automatically. **Requires the New
+Architecture** and Android `minSdkVersion` ≥ 23.
+
+See **[docs/INSTALLATION.md](./docs/INSTALLATION.md)** for platform setup and
+**[docs/CONFIGURATION.md](./docs/CONFIGURATION.md)** for the full config
+reference.
 
 ## Quick start (headless)
 

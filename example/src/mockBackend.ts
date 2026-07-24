@@ -16,7 +16,21 @@ import {
   type NetworkAdapter,
   type OrthodromeConfig,
   type RegionDescriptor,
+  type StyleConfig,
 } from 'orthodrome';
+import osmLiberty from './assets/osm-liberty.json';
+import regionLayers from './assets/region_layers_template.json';
+
+/**
+ * Style composition (same approach as the reference app): the osm-liberty base
+ * style plus a per-region layer template. `layerKeys` fills the `LAYER_ID`
+ * placeholder so each region's layers get a unique id.
+ */
+const style: StyleConfig = {
+  template: osmLiberty,
+  layerTemplate: regionLayers,
+  layerKeys: { germany: 6, austria: 1, switzerland: 9 },
+};
 
 export const DEMO_REGIONS: RegionDescriptor[] = [
   { id: 'germany', country: 'de', sizeMb: 6 },
@@ -124,6 +138,7 @@ export function createDemoConfig(): OrthodromeConfig {
     regions: DEMO_REGIONS,
     chunkSize: 512 * 1024, // smaller chunks → smoother progress in the demo
     debug: true, // stream the full pipeline to the Metro console
+    style,
     adapters: {
       network: new RNFSNetworkAdapter(),
     },

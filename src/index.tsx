@@ -59,4 +59,7 @@ export { useRegion } from './react/useRegion';
 
 // --- UI (v1 stub) -----------------------------------------------------------
 export { OfflineMapView } from './ui/OfflineMapView';
-export type { OfflineMapViewProps } from './ui/OfflineMapView';
+export type {
+  OfflineMapViewProps,
+  OfflineMapMarker,
+} from './ui/OfflineMapView';

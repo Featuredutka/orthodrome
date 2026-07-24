@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Text,
   View,
@@ -14,6 +15,7 @@ import {
   type RegionStatus,
 } from 'orthodrome';
 import { createDemoConfig, DEMO_REGIONS } from './mockBackend';
+import { MapModal } from './MapModal';
 
 // Build the config (with the mock backend) once for the app's lifetime.
 const config = createDemoConfig();
@@ -114,28 +116,40 @@ function RegionCard({ region }: { region: RegionDescriptor }) {
 
 function Screen() {
   const { queue } = useOrthodrome();
+  const [mapOpen, setMapOpen] = useState(false);
 
   return (
-    <ScrollView
-      style={styles.screen}
-      contentContainerStyle={styles.container}
-      showsVerticalScrollIndicator={false}
-    >
-      <Text style={styles.header}>Orthodrome</Text>
-      <Text style={styles.tagline}>
-        Offline map manager · {queue.length} in queue
-      </Text>
+    <>
+      <ScrollView
+        style={styles.screen}
+        contentContainerStyle={styles.container}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.titleRow}>
+          <View style={styles.grow}>
+            <Text style={styles.header}>Orthodrome</Text>
+            <Text style={styles.tagline}>
+              Offline map manager · {queue.length} in queue
+            </Text>
+          </View>
+          <Pressable style={styles.mapButton} onPress={() => setMapOpen(true)}>
+            <Text style={styles.mapButtonText}>Map</Text>
+          </Pressable>
+        </View>
 
-      {DEMO_REGIONS.map((region) => (
-        <RegionCard key={region.id} region={region} />
-      ))}
+        {DEMO_REGIONS.map((region) => (
+          <RegionCard key={region.id} region={region} />
+        ))}
 
-      <Text style={styles.note}>
-        This demo uses a simulated backend so the full download → unpack → ready
-        pipeline runs with no server or native modules. Tap Download on several
-        regions to watch them queue and process one at a time.
-      </Text>
-    </ScrollView>
+        <Text style={styles.note}>
+          Download a region, then tap Map to see it rendered offline from the
+          local tiles. Tap Download on several regions to watch them queue and
+          process one at a time.
+        </Text>
+      </ScrollView>
+
+      <MapModal visible={mapOpen} onClose={() => setMapOpen(false)} />
+    </>
   );
 }
 
@@ -152,8 +166,16 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#f5f5f7' },
   grow: { flex: 1 },
   container: { padding: 20, paddingTop: 64, gap: 14 },
+  titleRow: { flexDirection: 'row', alignItems: 'center' },
   header: { fontSize: 28, fontWeight: '800', color: '#1a1a1a' },
   tagline: { fontSize: 13, color: '#6b6b6b', marginBottom: 8 },
+  mapButton: {
+    paddingHorizontal: 18,
+    paddingVertical: 10,
+    borderRadius: 8,
+    backgroundColor: '#1a1a1a',
+  },
+  mapButtonText: { color: 'white', fontSize: 14, fontWeight: '700' },
   card: {
     backgroundColor: 'white',
     borderRadius: 12,

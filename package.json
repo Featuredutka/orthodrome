@@ -88,31 +88,17 @@
     "turbo": "^2.9.16",
     "typescript": "^6.0.3"
   },
-  "peerDependencies": {
-    "@maplibre/maplibre-react-native": "*",
-    "react": "*",
-    "react-native": "*",
-    "react-native-blob-util": "*",
-    "react-native-fs": "*",
-    "react-native-mmkv": "*",
-    "react-native-zip-archive": "*"
+  "dependencies": {
+    "@maplibre/maplibre-react-native": "^11.3.6",
+    "react-native-blob-util": "^0.24.10",
+    "react-native-fs": "^2.20.0",
+    "react-native-mmkv": "^4.3.2",
+    "react-native-nitro-modules": "^0.36.1",
+    "react-native-zip-archive": "^9.0.2"
   },
-  "peerDependenciesMeta": {
-    "@maplibre/maplibre-react-native": {
-      "optional": true
-    },
-    "react-native-blob-util": {
-      "optional": true
-    },
-    "react-native-fs": {
-      "optional": true
-    },
-    "react-native-mmkv": {
-      "optional": true
-    },
-    "react-native-zip-archive": {
-      "optional": true
-    }
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
   },
   "workspaces": [
     "example"
