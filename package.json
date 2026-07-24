@@ -1,6 +1,6 @@
 {
   "name": "orthodrome",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Offline vector-map management for React Native + MapLibre GL: resumable downloads, persistent queue, and MapLibre style composition.",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
