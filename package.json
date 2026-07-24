@@ -1,7 +1,7 @@
 {
   "name": "orthodrome",
   "version": "0.1.0",
-  "description": "Navigation library focused on local map files and ease of useuse",
+  "description": "Offline vector-map management for React Native + MapLibre GL: resumable downloads, persistent queue, and MapLibre style composition.",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
   "exports": {
@@ -89,12 +89,37 @@
     "typescript": "^6.0.3"
   },
   "peerDependencies": {
+    "@maplibre/maplibre-react-native": "*",
     "react": "*",
-    "react-native": "*"
+    "react-native": "*",
+    "react-native-blob-util": "*",
+    "react-native-fs": "*",
+    "react-native-mmkv": "*",
+    "react-native-zip-archive": "*"
+  },
+  "peerDependenciesMeta": {
+    "@maplibre/maplibre-react-native": {
+      "optional": true
+    },
+    "react-native-blob-util": {
+      "optional": true
+    },
+    "react-native-fs": {
+      "optional": true
+    },
+    "react-native-mmkv": {
+      "optional": true
+    },
+    "react-native-zip-archive": {
+      "optional": true
+    }
   },
   "workspaces": [
     "example"
   ],
+  "resolutions": {
+    "http-errors/statuses": "2.0.2"
+  },
   "packageManager": "yarn@4.11.0",
   "react-native-builder-bob": {
     "source": "src",
@@ -127,7 +152,7 @@
       "customExportConditions": [
         "require",
         "react-native",
-        "<%- project.sourceCondition -%>"
+        "orthodrome-source"
       ]
     },
     "modulePathIgnorePatterns": [

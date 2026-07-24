@@ -3,11 +3,11 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "android": "react-native run-android",
-    "ios": "react-native run-ios",
-    "start": "react-native start",
-    "build:android": "react-native build-android --extra-params \"--no-daemon --console=plain -PreactNativeArchitectures=arm64-v8a\"",
-    "build:ios": "react-native build-ios --mode Debug",
+    "android": "rnc-cli run-android",
+    "ios": "rnc-cli run-ios",
+    "start": "rnc-cli start",
+    "build:android": "rnc-cli build-android --extra-params \"--no-daemon --console=plain -PreactNativeArchitectures=arm64-v8a\"",
+    "build:ios": "rnc-cli build-ios --mode Debug",
     "web": "vite",
     "build:web": "vite build"
   },
@@ -15,7 +15,12 @@
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-native": "0.85.0",
-    "react-native-web": "~0.21.2"
+    "react-native-blob-util": "^0.24.10",
+    "react-native-fs": "^2.20.0",
+    "react-native-mmkv": "^4.3.2",
+    "react-native-nitro-modules": "^0.36.1",
+    "react-native-web": "~0.21.2",
+    "react-native-zip-archive": "^9.0.2"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
@@ -24,7 +29,9 @@
     "@react-native-community/cli": "20.1.0",
     "@react-native-community/cli-platform-android": "20.1.0",
     "@react-native-community/cli-platform-ios": "20.1.0",
+    "@react-native-community/cli-server-api": "^20.2.0",
     "@react-native/babel-preset": "0.85.0",
+    "@react-native/community-cli-plugin": "^0.86.1",
     "@react-native/jest-preset": "0.85.0",
     "@react-native/metro-config": "0.85.0",
     "@react-native/typescript-config": "0.85.0",
